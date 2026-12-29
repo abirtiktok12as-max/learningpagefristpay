@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export const FIRST_PAY_LOGO_URL = '/assets/aistudio/20261227_014953-100kb_a47334cf.jpeg';
+export const FIRST_PAY_LOGO_URL = `${import.meta.env.BASE_URL}assets/aistudio/20261227_014953-100kb_a47334cf.jpeg`;
 
 interface FirstPayLogoImageProps {
   /** 'full' displays the complete logo (F mark + First Pay text); 'mark' crops tightly to the F emblem */
