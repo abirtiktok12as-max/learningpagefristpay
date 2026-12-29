@@ -1,0 +1,6 @@
+{
+  "name": "First Pay — Learn • Earn • Grow",
+  "description": "Official First Pay landing page for daily task earning, fast payouts, team commissions, recharge rebates, and Android APK download in English and Bangla.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

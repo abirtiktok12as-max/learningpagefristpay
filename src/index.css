@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-bn: "Hind Siliguri", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-fp-navy: #082f60;
+  --color-fp-navy-deep: #062147;
+  --color-fp-green: #0f7f24;
+  --color-fp-green-bright: #19a82b;
+  --color-fp-lime: #5de014;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.lang-bn {
+  font-family: var(--font-bn);
+}
+
+/* Signature halftone dot pattern on the right side of the Download App button */
+.fp-dot-pattern {
+  background-image: radial-gradient(rgba(182, 255, 168, 0.42) 1.5px, transparent 1.5px);
+  background-size: 9px 9px;
+}
+
+/* Subtle glossy diagonal sheen inside commission / rebate cards */
+.fp-tile-sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.06) 36%,
+    rgba(255, 255, 255, 0) 58%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+}
+
+/* Subtle glossy sheen for primary CTA buttons */
+.fp-btn-gloss {
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 8px rgba(0, 80, 20, 0.22),
+    0 12px 24px -8px rgba(10, 140, 40, 0.42);
+}
+
+/* Angled section label ribbon shadow */
+.fp-ribbon-shadow {
+  box-shadow: 0 6px 14px -6px rgba(8, 125, 42, 0.4);
+}
+
+/* Soft floating elevation matching mobile screenshot cards */
+.fp-card-shadow {
+  box-shadow:
+    0 10px 28px -10px rgba(16, 62, 114, 0.12),
+    0 2px 8px -2px rgba(16, 62, 114, 0.05);
+}
+
+.fp-hero-icon-shadow {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.92),
+    0 18px 42px -8px rgba(0, 160, 62, 0.26),
+    0 10px 26px -6px rgba(10, 80, 180, 0.16);
+}
+
+.fp-download-now-shadow {
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.48),
+    inset 0 -3px 8px rgba(0, 110, 45, 0.24),
+    0 10px 24px -6px rgba(0, 210, 96, 0.42);
+}
+
+/* ── Premium GPU-composited animations ─────────────────────────── */
+@keyframes fp-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fp-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fp-pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fp-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes fp-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes fp-sheen-sweep {
+  0%,
+  68% {
+    transform: translate3d(-135%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  74% {
+    opacity: 1;
+  }
+  92% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fp-cta-shimmer {
+  0%,
+  62% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  90% {
+    transform: translate3d(280%, 0, 0) skewX(-20deg);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(280%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fp-ribbon-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fp-underline-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fp-wave-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6px, 4px, 0) scale(1.015);
+  }
+}
+
+@keyframes fp-fab-ring {
+  0% {
+    opacity: 0.52;
+    transform: scale(1);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+.fp-modal-in {
+  animation: fp-modal-in 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fp-enter {
+  animation: fp-fade-up 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fp-pop-enter {
+  animation: fp-pop-in 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fp-ribbon-enter {
+  animation: fp-ribbon-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fp-float {
+  animation: fp-float 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fp-glow-breathe {
+  animation: fp-glow-breathe 4.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.fp-wave-drift {
+  animation: fp-wave-drift 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fp-underline-draw {
+  transform-origin: left center;
+  animation: fp-underline-draw 720ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.fp-logo-sheen {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: fp-sheen-sweep 5.6s cubic-bezier(0.25, 0.1, 0.25, 1) 1.2s infinite;
+  will-change: transform, opacity;
+}
+
+.fp-cta-glint {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: fp-cta-shimmer 4.8s cubic-bezier(0.25, 0.1, 0.25, 1) 1.6s infinite;
+  will-change: transform, opacity;
+}
+
+.fp-fab-ring {
+  animation: fp-fab-ring 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Scroll reveal helper (compositor-only) */
+.fp-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.fp-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
